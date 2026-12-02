@@ -4,6 +4,16 @@ plugins {
   alias(libs.plugins.kotlin.serialization)
 }
 
+// Direct Gradle/Android Studio and CI builds must package the same maintained Hugo source.
+val generateHugoAssets by tasks.registering(Exec::class) {
+    workingDir(rootProject.projectDir.parentFile)
+    commandLine("node", "scripts/build-android.mjs")
+}
+
+tasks.named("preBuild") {
+    dependsOn(generateHugoAssets)
+}
+
 android {
     namespace = "com.example.beltagy"
     compileSdk = 36

@@ -15,6 +15,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.beltagy.theme.BeltagyTheme
+import java.io.FileNotFoundException
+import java.io.IOException
 
 class MainActivity : ComponentActivity() {
     private var webView: WebView? = null
@@ -80,17 +82,8 @@ class MainActivity : ComponentActivity() {
                                         request: android.webkit.WebResourceRequest?
                                     ): android.webkit.WebResourceResponse? {
                                         val url = request?.url?.toString() ?: return null
-                                        val baseUrl = "https://beltagy-mohamed.github.io/Beltagy-poetry-website/"
-                                        
-                                        if (url.startsWith(baseUrl)) {
-                                            var path = url.substring(baseUrl.length)
-                                            // Remove query params or hash
-                                            path = path.substringBefore("?").substringBefore("#")
-                                            
-                                            if (path.isEmpty() || path.endsWith("/")) {
-                                                path += "index.html"
-                                            }
-                                            
+                                        val path = OfflineAssetPath.resolve(url)
+                                        if (path != null) {
                                             try {
                                                 var mimeType = "text/plain"
                                                 if (path.endsWith(".html")) mimeType = "text/html"
@@ -106,8 +99,10 @@ class MainActivity : ComponentActivity() {
                                                 
                                                 val inputStream = context.assets.open(path)
                                                 return android.webkit.WebResourceResponse(mimeType, "UTF-8", inputStream)
-                                            } catch (e: Exception) {
-                                                // File not found in assets, let it try network or fail gracefully
+                                            } catch (missing: FileNotFoundException) {
+                                                // Preserve the existing network fallback for pages not bundled in this build.
+                                            } catch (failure: IOException) {
+                                                android.util.Log.w("BeltagyAssets", "Unable to read bundled asset", failure)
                                             }
                                         }
                                         return super.shouldInterceptRequest(view, request)

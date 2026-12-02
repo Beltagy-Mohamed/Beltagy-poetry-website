@@ -3,7 +3,8 @@ languageCode = "ar"
 defaultContentLanguage = "ar"
 defaultContentLanguageInSubdir = false
 title = "بلتاجي الرمحي | ديوان الشعر النبطي والأدب الأصيل"
-enableRobotsTXT = true
+# static/robots.txt is authoritative; avoid two writers for the same output.
+enableRobotsTXT = false
 canonifyURLs = true
 relativeURLs = true
 

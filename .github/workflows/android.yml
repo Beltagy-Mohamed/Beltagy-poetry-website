@@ -26,7 +26,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.121.2'
+          hugo-version: '0.157.0'
           extended: true
 
       - name: Setup Node.js
@@ -35,15 +35,7 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: npm install
-
-      - name: Build offline Hugo site
-        run: hugo --minify
-
-      - name: Copy Hugo build to Android assets
-        run: |
-          rm -rf android/app/src/main/assets/*
-          cp -r public/* android/app/src/main/assets/
+        run: npm ci --ignore-scripts
 
       - name: Grant execute permission for gradlew
         run: chmod +x ./android/gradlew

@@ -362,7 +362,9 @@
     <script src="{{ $mainJs.Permalink }}"></script>
     
     <!-- Search Script -->
-    <script>window.searchIndexUrl = "{{ `index.json` | relURL }}";</script>
+    <script>window.searchIndexUrl = "{{ site.Home.Permalink }}index.json";</script>
+    <script src="{{ `js/search.js` | relURL }}"></script>
+    <script src="{{ `js/screenshot.js` | relURL }}"></script>
 </body>
 
 </html>

@@ -5,7 +5,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('search-input');
     const searchResults = document.getElementById('search-results');
-    
+
     // We only initialize if the search elements exist
     if (!searchInput || !searchResults) return;
 
@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 useExtendedSearch: true
             };
             fuse = new Fuse(data, options);
+            renderSearch();
         })
         .catch(err => {
             console.error('Failed to load search index:', err);
@@ -30,9 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
     // Listen to input events
-    searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.trim();
-        
+    function renderSearch() {
+        const query = searchInput.value.trim();
+
         if (!query) {
             searchResults.innerHTML = '';
             searchResults.classList.add('hidden');
@@ -42,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!fuse) return; // Not loaded yet
 
         const results = fuse.search(query);
-        
+
         if (results.length === 0) {
             searchResults.innerHTML = '<div class="p-4 text-center text-sm font-ibm opacity-70" style="color:var(--text-ambient);">لا توجد نتائج مطابقة لبحثك.</div>';
             searchResults.classList.remove('hidden');
@@ -53,15 +54,15 @@ document.addEventListener('DOMContentLoaded', () => {
         let html = '';
         // Limit to top 8 results
         const topResults = results.slice(0, 8);
-        
+
         topResults.forEach(item => {
             const page = item.item;
-            
+
             // Map types to human readable Arabic labels
             let typeLabel = '';
             let typeIcon = '';
             let typeColor = '';
-            
+
             if (page.type === 'poetry') {
                 typeLabel = 'قصيدة';
                 typeIcon = 'feather';
@@ -75,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 typeIcon = 'lightbulb';
                 typeColor = 'var(--violet-500)';
             }
-            
+
             html += `
                 <a href="${page.permalink}" class="block p-4 border-b hover:bg-gold-antique/5 transition-colors group" style="border-color: rgba(197,160,89,0.1); text-decoration: none;">
                     <div class="flex items-center gap-3 mb-1">
@@ -93,5 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
         searchResults.innerHTML = html;
         searchResults.classList.remove('hidden');
         if (typeof lucide !== 'undefined') lucide.createIcons();
-    });
+    }
+
+    searchInput.addEventListener('input', renderSearch);
 });
