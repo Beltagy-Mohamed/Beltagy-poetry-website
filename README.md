@@ -1,5 +1,5 @@
 # Beltagy-poetry-website
-ديوان بلتاجي الرمحي موقع أدبي متخصص في الشعر النبطي والتراث الشعبي وبحثٌ في ضالة الوعي وأشياء أخرى.
+ديوان بلتاجي الرمحي موقع أدبي متخصص في الشعر النبطي والتراث الشفاهي وأدب البادية
 
 Arabic/RTL poetry, quotations and reflections, built with Hugo, Tailwind/PostCSS and
 small browser scripts. The Android project wraps the same site in a WebView.
