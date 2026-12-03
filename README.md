@@ -104,3 +104,39 @@ Verification limits: local web builds and browser/JVM checks do not certify a
 published APK. In the remediation environment SDK 36 was present, but no device
 was connected; Android Gradle dependency resolution did not complete and JDK 21
 was not available. No emulator/SDK/JDK was installed to conceal that limitation.
+### Performance and quality checks
+
+- Build with Hugo **extended v0.157.0** and the dependencies in `package-lock.json`.
+- The dependency-free browser checks use **Node.js 24+** and currently default to Windows Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`. The `openBrowser({ chromePath })` API accepts another executable when used programmatically.
+- The quality bar lives in `CONSTRAINTS.md`: meet it or explain the blocker; never silence a check to get green.
+
+```powershell
+npm ci --ignore-scripts --no-audit --no-fund
+# Use the installed system Hugo; --ignore-scripts avoids downloading another Hugo binary.
+hugo --gc --minify
+npm test
+```
+
+`npm test` includes asset, loading, style-preservation and real-browser harness tests. It does not submit forms or publish the site. No additional browser-testing package is required.
+
+### Browser verification
+
+Build the candidate for a free local port, serve it, then run the checks from the repository root. Keep the server in a separate terminal.
+
+```powershell
+hugo --gc --minify --baseURL http://127.0.0.1:8866/ --destination .scratch/literary-performance-20261202/candidate-public
+python -m http.server 8866 --bind 127.0.0.1 --directory .scratch/literary-performance-20261202/candidate-public
+```
+
+```powershell
+node scripts/check-reader-features.mjs http://127.0.0.1:8866/ .scratch/reader-check
+node scripts/measure-page.mjs http://127.0.0.1:8866/ .scratch/measurement.json
+```
+
+The reader check uses genuine clicks, clipboard access, failed-resource injection and a PNG download. The measurement defaults to three cold mobile-sized runs, 4x CPU throttling, 150 ms latency and 1.6 Mbps. Run comparisons sequentially without concurrent builds or browser tests. Reports are local lab observations, not field Core Web Vitals or a guarantee for every device. Remote font and background-video availability can affect results.
+
+### Asset maintenance
+
+The initial Lucide bundle contains only the site's referenced icons, preserving the audited v1.16.0 renderer and geometry. `scripts/build-icons.mjs <original-v1.16.0-bundle> [output]` verifies the original source hash before regeneration. Add literal `data-lucide` references before regenerating; computed names require an explicit audit. Upstream licensing is in `static/js/LUCIDE-LICENSE.txt`.
+
+Do not delete selectors or inline-handler globals just because an HTML-only scan misses them. Check dynamic JavaScript, Hugo templates, `@apply` consumers and the separate Android application. Production prose styles intentionally share a partial without changing their cascade position.

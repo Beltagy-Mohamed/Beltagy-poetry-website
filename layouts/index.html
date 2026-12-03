@@ -1,13 +1,19 @@
 {{ define "main" }}
 
 <!-- ====== HERO ====== -->
-<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-    <!-- Desert Background Video (with fallback image and slow Ken Burns zoom) -->
-    <div class="absolute inset-0 z-0 bg-cover bg-center" style="background-image: url('{{ `images/desert_bg.png` | absURL }}');">
-        <video autoplay loop muted playsinline referrerpolicy="no-referrer" class="w-full h-full object-cover object-center hero-bg-animate hero-bg-video" style="opacity: 0; transition: opacity 0.8s;" onplaying="this.style.opacity=1;" onerror="this.style.display='none';">
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-wind-blowing-sand-over-desert-dunes-42324-large.mp4" type="video/mp4" onerror="this.parentNode.style.display='none';">
-        </video>
-        <!-- Light mode overlay: lighter to show more image/video -->
+<section data-home-hero class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <!-- Desert Background: responsive AVIF/WebP, exact original PNG as fallback -->
+    <div class="absolute inset-0 z-0">
+        <picture>
+            <source type="image/avif" sizes="100vw"
+                srcset="{{ `images/desert-bg-640.avif` | relURL }} 640w, {{ `images/desert-bg-1024.avif` | relURL }} 1024w">
+            <source type="image/webp" sizes="100vw"
+                srcset="{{ `images/desert-bg-640.webp` | relURL }} 640w, {{ `images/desert-bg-1024.webp` | relURL }} 1024w">
+            <img src="{{ `images/desert_bg.png` | relURL }}" alt="" aria-hidden="true"
+                width="1024" height="1024" fetchpriority="high" decoding="async"
+                class="absolute inset-0 w-full h-full object-cover">
+        </picture>
+        <!-- Light mode overlay: lighter to show more image -->
         <div class="absolute inset-0 dark:hidden" style="background: linear-gradient(180deg, rgba(253,248,240,0.25) 0%, rgba(245,237,224,0.45) 50%, rgba(237,227,208,0.75) 100%);"></div>
         <!-- Dark mode overlay -->
         <div class="absolute inset-0 hidden dark:block" style="background: linear-gradient(180deg, rgba(26,13,22,0.3) 0%, rgba(26,13,22,0.5) 50%, rgba(26,13,22,0.85) 100%);"></div>
@@ -41,7 +47,10 @@
             <!-- Card Header: Avatar + Name + Badge -->
             <div class="welcome-post-header">
                 <div class="welcome-avatar-wrapper">
-                    <img src="{{ `images/beltagy.png` | relURL }}" alt="بلتاجي الرمحي" class="welcome-avatar-img">
+                    <img src="{{ `images/beltagy-avatar-112.png` | relURL }}"
+                        srcset="images/beltagy-avatar-48.webp 48w, images/beltagy-avatar-56.webp 56w, images/beltagy-avatar-96.webp 96w, images/beltagy-avatar-112.webp 112w"
+                        sizes="(max-width: 640px) 48px, 56px"
+                        width="56" height="56" alt="بلتاجي الرمحي" class="welcome-avatar-img" decoding="async">
                     <span class="welcome-avatar-pulse"></span>
                 </div>
                 <div class="welcome-post-meta">

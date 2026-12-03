@@ -4,8 +4,7 @@
  * Optimized for maximum compatibility and reliability using Blob-based downloads.
  */
 
-window.downloadAsImage = async function (selectorOrEl, filename, button) {
-    console.log("Download initiation started for:", selectorOrEl);
+window.captureWritingAsImage = async function (selectorOrEl, filename) {
     let element = (selectorOrEl instanceof HTMLElement) ? selectorOrEl : (document.getElementById(selectorOrEl) || document.querySelector(selectorOrEl));
 
     // Support jQuery-style selectors with #
@@ -17,15 +16,6 @@ window.downloadAsImage = async function (selectorOrEl, filename, button) {
         console.error("Critical: Element not found for capture:", selectorOrEl);
         alert("خطأ: لم يتم العثور على العنصر المراد تصويره.");
         return;
-    }
-
-    // UI Feedback
-    let originalContent = "";
-    if (button) {
-        originalContent = button.innerHTML;
-        button.innerHTML = '<i data-lucide="loader" class="w-4 h-4 animate-spin"></i>';
-        if (window.lucide) lucide.createIcons();
-        button.disabled = true;
     }
 
     const captureClass = 'capture-target-active';
@@ -137,7 +127,6 @@ window.downloadAsImage = async function (selectorOrEl, filename, button) {
 
             // Clean up
             URL.revokeObjectURL(url);
-            console.log("Download completed successfully:", filename);
         }, 'image/png', 1.0);
 
     } catch (error) {
@@ -145,10 +134,5 @@ window.downloadAsImage = async function (selectorOrEl, filename, button) {
         alert("حدث خطأ أثناء التصوير الرقمي، يرجى مراجعة نافذة المتصفح.");
     } finally {
         element.classList.remove(captureClass);
-        if (button) {
-            button.innerHTML = originalContent;
-            button.disabled = false;
-            if (window.lucide) lucide.createIcons();
-        }
     }
 };

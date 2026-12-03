@@ -6,12 +6,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ─── AOS (Animate on Scroll) Init ─── */
     if (typeof AOS !== 'undefined') {
-        AOS.init({
-            duration: 800,
-            once: true,
-            offset: 50,
-            easing: 'ease-out-cubic'
-        });
+        try {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50,
+                easing: 'ease-out-cubic'
+            });
+            document.documentElement.classList.add('aos-ready');
+        } catch (error) {
+            console.error('Animation unavailable:', error);
+        }
     }
 
     /* ─── Lucide Icons Init ─── */
@@ -60,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ─── Dynamic Island Scroll Logic ─── */
     const navbarWrapper = document.getElementById('floating-nav');
     const navbar = document.getElementById('main-nav');
-    const hasHero = document.querySelector('.hero-bg-animate') !== null || document.querySelector('.hero-bg-video') !== null;
+    const hasHero = document.querySelector('[data-home-hero]') !== null;
     
     if (navbarWrapper && navbar) {
         let lastScrollY = window.scrollY;
@@ -113,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
             searchModal.classList.add('flex');
             const searchInput = document.getElementById('search-input');
             if(searchInput) searchInput.focus();
+            if (window.siteFeatures) window.siteFeatures.openSearch();
         });
         closeSearch.addEventListener('click', () => {
             searchModal.classList.add('hidden');
@@ -270,10 +276,10 @@ function copyQuote(e, btn) {
     navigator.clipboard.writeText(text).then(function () {
         const orig = btn.innerHTML;
         btn.innerHTML = '<i data-lucide="check" class="w-3 h-3"></i> تم!';
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+        if (typeof lucide !== 'undefined') lucide.createIcons({ root: btn });
         setTimeout(() => { 
             btn.innerHTML = orig; 
-            if (typeof lucide !== 'undefined') lucide.createIcons(); 
+            if (typeof lucide !== 'undefined') lucide.createIcons({ root: btn });
         }, 2000);
     });
 }
@@ -287,10 +293,10 @@ function shareQuote(e, btn) {
         navigator.clipboard.writeText(url).then(function () {
             const orig = btn.innerHTML;
             btn.innerHTML = '<i data-lucide="check" class="w-3 h-3"></i> تم!';
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons({ root: btn });
             setTimeout(() => { 
                 btn.innerHTML = orig; 
-                if (typeof lucide !== 'undefined') lucide.createIcons(); 
+                if (typeof lucide !== 'undefined') lucide.createIcons({ root: btn });
             }, 2000);
         });
     }
@@ -335,10 +341,10 @@ window.handleSingleCopy = function() {
         const btn = document.querySelector('[onclick="handleSingleCopy()"] div');
         if (btn) { 
             btn.innerHTML = '<i data-lucide="check" class="w-5 h-5" style="color:var(--gold-antique); width:20px; height:20px;"></i>'; 
-            if (typeof lucide !== 'undefined') lucide.createIcons(); 
+            if (typeof lucide !== 'undefined') lucide.createIcons({ root: btn });
             setTimeout(function () { 
                 btn.innerHTML = '<i data-lucide="copy" class="w-5 h-5" style="color:var(--gold-antique); width:20px; height:20px;"></i>'; 
-                if (typeof lucide !== 'undefined') lucide.createIcons(); 
+                if (typeof lucide !== 'undefined') lucide.createIcons({ root: btn });
             }, 2000); 
         }
     });

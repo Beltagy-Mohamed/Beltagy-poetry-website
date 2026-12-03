@@ -21,9 +21,17 @@
     <meta name="theme-color" content="#fdf8ee">
 
     <!-- Icons -->
-    <link rel="icon" type="image/png" href="{{ `images/logo.png` | relURL }}">
-    <link rel="apple-touch-icon" href="{{ `images/logo.png` | relURL }}">
-    <link rel="shortcut icon" href="{{ `images/logo.png` | relURL }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ `images/favicon-32.png` | relURL }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ `images/favicon-48.png` | relURL }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ `images/apple-touch-icon-180.png` | relURL }}">
+    <link rel="shortcut icon" href="{{ `images/favicon-48.png` | relURL }}">
+
+    <!-- Homepage hero: single, evidence-based preload (AVIF only, matching <picture>) -->
+    {{ if .IsHome }}
+    <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="{{ `images/desert-bg-640.avif` | relURL }} 640w, {{ `images/desert-bg-1024.avif` | relURL }} 1024w"
+        imagesizes="100vw">
+    {{ end }}
 
     <!-- Schema.org for Brand & Authorship -->
     <script type="application/ld+json">
@@ -42,22 +50,26 @@
     }
     </script>
 
-    <!-- Arabic Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa+Ink:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&family=Reem+Kufi:wght@400;500;700&family=Scheherazade+New:wght@400;500;700&family=Cairo:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap"
-        rel="stylesheet">
+    <!-- Local Fonts -->
+    {{ $fontStyle := resources.Get "css/fonts.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $fontStyle.Permalink }}">
 
     <!-- AOS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="{{ `vendor/aos-2.3.1/aos.css` | relURL }}" rel="stylesheet">
 
     <!-- Compiled CSS -->
     {{ $style := resources.Get "css/main.css" | postCSS (dict "config" "./postcss.config.js") | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $style.Permalink }}">
 
     <!-- Lucide Icons (Local for offline support) -->
-    <script src="{{ `js/lucide.min.js` | relURL }}"></script>
+    <script defer src="{{ `js/lucide.min.js` | relURL }}"></script>
+
+    <!-- Reading must remain visible even if a deferred script fails or stalls. -->
+    <style>
+        #page-transition { animation: reading-reveal 700ms ease 1500ms forwards; }
+        @keyframes reading-reveal { to { opacity: 0; visibility: hidden; } }
+        html:not(.aos-ready) [data-aos] { opacity: 1 !important; transform: none !important; }
+    </style>
 
     <!-- Inline theme init (prevents flash) -->
     <script>
@@ -90,8 +102,12 @@
                 style="display:flex!important; align-items:center!important; text-decoration:none!important;">
                 <div class="logo-container"
                     style="width: 46px!important; height: 46px!important; min-width: 46px!important; min-height: 46px!important; border-radius: 50%!important; overflow: hidden!important; position: relative!important; box-shadow: 0 2px 10px rgba(0,0,0,0.3)!important; cursor: pointer!important; transition: all 0.4s ease;">
-                    <img src="{{ `images/logo.png` | relURL }}" alt="Logo"
-                        style="width: 100%!important; height: 100%!important; object-fit: cover!important; display: block!important; border-radius: 50%!important; transform: scale(1.05);">
+                    <picture>
+                        <source type="image/webp" sizes="46px"
+                            srcset="{{ `images/logo-nav-46.webp` | relURL }} 1x, {{ `images/logo-nav-92.webp` | relURL }} 2x">
+                        <img src="{{ `images/logo-nav-92.png` | relURL }}" alt="Logo" width="46" height="46" decoding="async"
+                            style="width: 100%!important; height: 100%!important; object-fit: cover!important; display: block!important; border-radius: 50%!important; transform: scale(1.05);">
+                    </picture>
                 </div>
             </a>
 
@@ -341,30 +357,21 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script defer src="{{ `vendor/aos-2.3.1/aos.js` | relURL }}"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            document.body.classList.add('loaded');
-        });
-        window.addEventListener('load', () => {
-            const heroVideo = document.getElementById('hero-video');
-            if (heroVideo) {
-                heroVideo.play().catch(() => {});
-            }
-        });
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+        window.searchIndexUrl = "{{ `index.json` | absURL }}";
+        window.siteFeatures = {
+            searchScript: "{{ `js/search.js` | absURL }}",
+            screenshotScript: "{{ `js/screenshot.js` | absURL }}",
+            fuseScript: "{{ `vendor/fuse-6.6.2/fuse.min.js` | absURL }}",
+            captureScript: "{{ `vendor/html2canvas-1.4.1/html2canvas.min.js` | absURL }}"
+        };
     </script>
+    <script defer src="{{ `js/feature-loader.js` | relURL }}"></script>
     
     <!-- Compiled JS -->
     {{ $mainJs := resources.Get "js/main.js" | minify | fingerprint }}
-    <script src="{{ $mainJs.Permalink }}"></script>
-    
-    <!-- Search Script -->
-    <script>window.searchIndexUrl = "{{ site.Home.Permalink }}index.json";</script>
-    <script src="{{ `js/search.js` | relURL }}"></script>
-    <script src="{{ `js/screenshot.js` | relURL }}"></script>
+    <script defer src="{{ $mainJs.Permalink }}"></script>
 </body>
 
 </html>

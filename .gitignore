@@ -21,3 +21,8 @@ __pycache__/
 *.log
 tmp/
 .temp/
+
+# Local performance builds, browser profiles, and audit evidence
+/.scratch/literary-performance-20261202/
+/.scratch/literary-fonts-20261203/
+/.scratch/literary-images-20261203/
