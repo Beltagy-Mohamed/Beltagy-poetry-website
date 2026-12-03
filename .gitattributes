@@ -1,0 +1,3 @@
+static/fonts/** -text
+assets/css/fonts.css -text
+android/app/src/main/assets/** -text

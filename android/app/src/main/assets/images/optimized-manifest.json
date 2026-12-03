@@ -1,0 +1,256 @@
+{
+  "formatVersion": 1,
+  "encoder": {
+    "pillow": "12.1.1",
+    "python": "3.14",
+    "avif": {
+      "quality": 52,
+      "speed": 6,
+      "subsampling": "4:2:0"
+    },
+    "avif640": {
+      "quality": 55,
+      "speed": 6,
+      "subsampling": "4:2:0"
+    },
+    "webp": {
+      "quality": 80,
+      "method": 6
+    },
+    "webpSmall": {
+      "quality": 88,
+      "method": 6
+    },
+    "png": {
+      "optimize": true,
+      "compress_level": 9
+    }
+  },
+  "formats": [
+    "avif",
+    "webp",
+    "png"
+  ],
+  "sources": {
+    "images/desert_bg.png": {
+      "sha256": "9c6f097b253a716533cc0c650face6fdee74f090c12c825ac315d2164fb69334",
+      "bytes": 814865,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    "images/beltagy.png": {
+      "sha256": "017c1842256681640c5b48cd3ae9bac55c5b705161a00b3e21171474795c3a98",
+      "bytes": 653016,
+      "width": 921,
+      "height": 1024,
+      "mode": "RGBA",
+      "crop": [
+        0,
+        0,
+        921,
+        921
+      ]
+    },
+    "images/logo.png": {
+      "sha256": "a3801a9131d63bde3cb820d9aca6a4706aa9e6ee1f207af4459d410042e4763e",
+      "bytes": 100406,
+      "width": 386,
+      "height": 340,
+      "mode": "RGBA",
+      "crop": [
+        23,
+        0,
+        363,
+        340
+      ]
+    }
+  },
+  "outputs": {
+    "images/desert-bg-1024.avif": {
+      "sha256": "3938ed2485d6c7739a8373e3a8f9ad4503c92cfc51d4ae7677831aadc8ba5a1b",
+      "bytes": 47936,
+      "width": 1024,
+      "height": 1024,
+      "params": {
+        "quality": 52,
+        "speed": 6,
+        "subsampling": "4:2:0"
+      }
+    },
+    "images/desert-bg-640.avif": {
+      "sha256": "0fd28a0063668352aa7368d2490f7599378242e504e9a89cece4edcdb4c91755",
+      "bytes": 27259,
+      "width": 640,
+      "height": 640,
+      "params": {
+        "quality": 55,
+        "speed": 6,
+        "subsampling": "4:2:0"
+      }
+    },
+    "images/desert-bg-1024.webp": {
+      "sha256": "f029c95bdefed2e0d09a70c141bdfd3169d4111b0b0acc31c808da7c40519027",
+      "bytes": 93898,
+      "width": 1024,
+      "height": 1024,
+      "params": {
+        "quality": 80,
+        "method": 6
+      }
+    },
+    "images/desert-bg-640.webp": {
+      "sha256": "d32cd3d3685cad33fa91641447a5d4f5c13d9c2cd14b975ccaf3cb9ddc7a4425",
+      "bytes": 46036,
+      "width": 640,
+      "height": 640,
+      "params": {
+        "quality": 80,
+        "method": 6
+      }
+    },
+    "images/beltagy-avatar-48.webp": {
+      "sha256": "e937cf0109dac15e880dd3c46ca1619bd1c8df5fbb6f8de36dce427a453ff0cb",
+      "bytes": 1584,
+      "width": 48,
+      "height": 48,
+      "params": {
+        "quality": 88,
+        "method": 6
+      }
+    },
+    "images/beltagy-avatar-56.webp": {
+      "sha256": "5223e59cb0c1126e137edf3e3263e869d35e5c27dddbda98e6a57e882b8ad41e",
+      "bytes": 1846,
+      "width": 56,
+      "height": 56,
+      "params": {
+        "quality": 88,
+        "method": 6
+      }
+    },
+    "images/beltagy-avatar-96.webp": {
+      "sha256": "20f32b18e03d9b5cf92ebc0a669440837abfe4042a170b930ab8c5a2ae4cbd27",
+      "bytes": 3326,
+      "width": 96,
+      "height": 96,
+      "params": {
+        "quality": 88,
+        "method": 6
+      }
+    },
+    "images/beltagy-avatar-112.webp": {
+      "sha256": "72aa6df51438fe70110b9004e110f188fc0f127a6aaea1d21db7ec66aecc81f0",
+      "bytes": 4100,
+      "width": 112,
+      "height": 112,
+      "params": {
+        "quality": 88,
+        "method": 6
+      }
+    },
+    "images/beltagy-avatar-112.png": {
+      "sha256": "6fc1c4aee822de658774628673ba74824792b7806179a794e1f020a936c69547",
+      "bytes": 14460,
+      "width": 112,
+      "height": 112,
+      "params": {
+        "optimize": true
+      }
+    },
+    "images/logo-nav-46.webp": {
+      "sha256": "51f8f5c57513da63b383f820065b6b7fb988085d9bcbfa8b9d68ef74fe59cb12",
+      "bytes": 854,
+      "width": 46,
+      "height": 46,
+      "params": {
+        "quality": 88,
+        "method": 6
+      }
+    },
+    "images/logo-nav-92.webp": {
+      "sha256": "33a88b53a40c1cb19cec7a5e94df391787fb6c49d14381c8842b95d890023f8d",
+      "bytes": 2062,
+      "width": 92,
+      "height": 92,
+      "params": {
+        "quality": 88,
+        "method": 6
+      }
+    },
+    "images/logo-nav-92.png": {
+      "sha256": "7944272a02558fada0e83ceee96dcf521386cce031adf95eda4116cc12033b55",
+      "bytes": 10663,
+      "width": 92,
+      "height": 92,
+      "params": {
+        "optimize": true
+      }
+    },
+    "images/favicon-32.png": {
+      "sha256": "bdccbe1d0d423ec244881db2b8af3577b51eb83934e655ad0b5a756e0a115a8e",
+      "bytes": 1940,
+      "width": 32,
+      "height": 32,
+      "params": {
+        "optimize": true
+      }
+    },
+    "images/favicon-48.png": {
+      "sha256": "f5de383d72f574b7ab897a2e660da0866755fa4f393a9c9f8c30f5266b020c41",
+      "bytes": 3789,
+      "width": 48,
+      "height": 48,
+      "params": {
+        "optimize": true
+      }
+    },
+    "images/apple-touch-icon-180.png": {
+      "sha256": "e1b3a6c49923a1cc75fe2f95ddf3439ae11fe238d6a32803845898bc4b22f705",
+      "bytes": 30707,
+      "width": 180,
+      "height": 180,
+      "params": {
+        "optimize": true
+      }
+    }
+  },
+  "visualChecks": [
+    {
+      "output": "desert-bg-1024.avif",
+      "format": "avif",
+      "psnrDb": 36.61,
+      "meanAbsoluteError": 2.855
+    },
+    {
+      "output": "desert-bg-640.avif",
+      "format": "avif",
+      "psnrDb": 36.79,
+      "meanAbsoluteError": 2.744
+    },
+    {
+      "output": "desert-bg-1024.webp",
+      "format": "webp",
+      "psnrDb": 36.98,
+      "meanAbsoluteError": 2.743
+    },
+    {
+      "output": "desert-bg-640.webp",
+      "format": "webp",
+      "psnrDb": 36.53,
+      "meanAbsoluteError": 2.786
+    },
+    {
+      "output": "beltagy-avatar-112.webp",
+      "format": "webp",
+      "psnrDb": 38.24,
+      "meanAbsoluteError": 1.451
+    },
+    {
+      "output": "logo-nav-92.webp",
+      "format": "webp",
+      "psnrDb": 32.77,
+      "meanAbsoluteError": 3.061
+    }
+  ]
+}
